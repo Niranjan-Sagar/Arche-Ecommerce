@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('./animations.css');
+
+/* ─── RESET & BASE ────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Syne', sans-serif;
+  background-color: #0d0d0d;
+  color: #f2ece0;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── CUSTOM CURSOR ───────────────────────────────────────────── */
+#cursor {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #c8a951;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease, width 0.2s ease, height 0.2s ease;
+  mix-blend-mode: difference;
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(200, 169, 81, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: all 0.18s ease;
+}
+
+body:has(button:hover) #cursor,
+body:has(a:hover) #cursor {
+  width: 20px;
+  height: 20px;
+}
+
+/* ─── SCROLLBAR ───────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 3px; }
+::-webkit-scrollbar-track    { background: #0d0d0d; }
+::-webkit-scrollbar-thumb    { background: #c8a951; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #e2c97e; }
+
+/* ─── SELECTION ───────────────────────────────────────────────── */
+::selection {
+  background: rgba(200, 169, 81, 0.25);
+  color: #f2ece0;
+}
+
+/* ─── NOISE OVERLAY ───────────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99990;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* ─── TYPOGRAPHY ──────────────────────────────────────────────── */
+.font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-body    { font-family: 'Syne', sans-serif; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; }
+
+/* ─── UTILITY CLASSES ─────────────────────────────────────────── */
+.text-balance { text-wrap: balance; }
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #c8a951;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+}
+
+.btn-gold {
+  background: #c8a951;
+  color: #0d0d0d;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  border: none;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #e2c97e;
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-gold:hover::before { transform: translateX(0); }
+.btn-gold span          { position: relative; z-index: 1; }
+
+.btn-ghost {
+  background: transparent;
+  color: #f2ece0;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 13px 36px;
+  border: 1px solid rgba(242, 236, 224, 0.25);
+  cursor: none;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.btn-ghost:hover {
+  border-color: #c8a951;
+  color: #c8a951;
+}
+
+/* ─── DRAWER OVERLAY ──────────────────────────────────────────── */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 900;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.drawer-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ─── PRODUCT CARD ────────────────────────────────────────────── */
+.product-card {
+  position: relative;
+  background: #161616;
+  border: 1px solid rgba(200, 169, 81, 0.08);
+  overflow: hidden;
+  cursor: none;
+  transition: border-color 0.4s;
+}
+.product-card:hover {
+  border-color: rgba(200, 169, 81, 0.3);
+}
+.product-card:hover .card-img-inner {
+  transform: scale(1.06);
+}
+.product-card:hover .card-cta {
+  transform: translateY(0);
+  opacity: 1;
+}
+.product-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.card-img-inner {
+  transition: transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.92) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.card-cta {
+  transform: translateY(16px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ─── RANGE INPUT ─────────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(200, 169, 81, 0.2);
+  outline: none;
+  cursor: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #c8a951;
+  cursor: none;
+  border: 2px solid #0d0d0d;
+}
+
+/* ─── FORM INPUTS ─────────────────────────────────────────────── */
+.field {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(200, 169, 81, 0.18);
+  color: #f2ece0;
+  padding: 14px 18px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+}
+.field:focus { border-color: #c8a951; }
+.field::placeholder { color: rgba(242, 236, 224, 0.25); letter-spacing: 0.05em; }
+
+/* ─── SKELETON ────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #161616 25%, #1e1e1e 50%, #161616 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}

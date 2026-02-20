@@ -1,0 +1,107 @@
+/* ─── KEYFRAMES ───────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 200% 0; }
+  50%       { background-position: -200% 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 169, 81, 0.3); }
+  50%       { box-shadow: 0 0 0 8px rgba(200, 169, 81, 0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ripple {
+  from { transform: scale(0); opacity: 0.5; }
+  to   { transform: scale(4); opacity: 0; }
+}
+
+/* ─── UTILITY ANIMATION CLASSES ──────────────────────────────── */
+.anim-fade-up   { animation: fadeUp 0.65s ease forwards; }
+.anim-fade-in   { animation: fadeIn 0.5s ease forwards; }
+.anim-float     { animation: float 5s ease-in-out infinite; }
+.anim-marquee   { animation: marquee 28s linear infinite; }
+.anim-scale-in  { animation: scaleIn 0.45s ease forwards; }
+.anim-spin-slow { animation: spin-slow 12s linear infinite; }
+
+/* ─── STAGGER DELAYS ──────────────────────────────────────────── */
+.delay-100  { animation-delay: 0.1s; opacity: 0; }
+.delay-200  { animation-delay: 0.2s; opacity: 0; }
+.delay-300  { animation-delay: 0.3s; opacity: 0; }
+.delay-400  { animation-delay: 0.4s; opacity: 0; }
+.delay-500  { animation-delay: 0.5s; opacity: 0; }
+.delay-600  { animation-delay: 0.6s; opacity: 0; }
+.delay-700  { animation-delay: 0.7s; opacity: 0; }
+.delay-800  { animation-delay: 0.8s; opacity: 0; }
+
+/* ─── SCROLL REVEAL ───────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── PAGE TRANSITIONS ────────────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.page-exit {
+  opacity: 1;
+}
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
